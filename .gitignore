@@ -1,0 +1,14 @@
+# ---- 本地记忆 ----
+.workbuddy/
+
+# ---- Android 构建中间产物与本地签名 ----
+android/build/
+android/keystore/
+android/tmp_test/
+
+# ---- 发布产物（由各端构建脚本生成，不入库） ----
+release/
+
+# ---- 临时文件 ----
+tmp/
+*.log

@@ -1,0 +1,8 @@
+{
+  "name": "MusicPlayer",
+  "applicationId": "com.musicplayer",
+  "version": "1.8.3",
+  "versionCode": 14,
+  "minSdk": 24,
+  "targetSdk": 34
+}

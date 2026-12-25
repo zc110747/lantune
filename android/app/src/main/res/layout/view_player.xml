@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.musicplayer.SwipeLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/appBg"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingLeft="24dp"
+    android:paddingTop="12dp"
+    android:paddingRight="24dp"
+    android:paddingBottom="16dp">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/playerBack"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:layout_marginLeft="-10dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="返回主页"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_back"
+            android:tint="?attr/appText" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="正在播放"
+            android:textColor="?attr/appMuted"
+            android:textSize="13sp" />
+
+        <ImageButton
+            android:id="@+id/playerQueue"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="播放列表"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_queue"
+            android:tint="?attr/appText" />
+    </LinearLayout>
+
+    <!-- Center: vinyl disc + synced lyrics (lyrics area appears only when lyrics are available) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/discBox"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center">
+
+            <com.musicplayer.DiscView
+                android:id="@+id/disc"
+                android:layout_width="292dp"
+                android:layout_height="292dp"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/lyricsRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.musicplayer.LyricsView
+                android:id="@+id/lyricsView"
+                android:layout_width="match_parent"
+                android:layout_height="156dp"
+                android:visibility="gone" />
+
+            <!-- Manual lyric offset: + makes lyrics earlier (faster), - delays them (0.25 s steps) -->
+            <LinearLayout
+                android:id="@+id/lyricOffsetBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end|center_vertical"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/btnLyricPlus"
+                    android:layout_width="48dp"
+                    android:layout_height="40dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="歌词快进 0.25 秒"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="＋"
+                    android:textColor="?attr/appText"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/lyricOffsetValue"
+                    android:layout_width="48dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0.00s"
+                    android:textColor="?attr/appMuted"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/btnLyricMinus"
+                    android:layout_width="48dp"
+                    android:layout_height="40dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="歌词减慢 0.25 秒"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="－"
+                    android:textColor="?attr/appText"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/playerTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:singleLine="true"
+        android:textColor="?attr/appText"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/playerArtist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="16dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:singleLine="true"
+        android:textColor="?attr/appMuted"
+        android:textSize="13sp" />
+
+    <!-- Progress -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/curTime"
+            android:layout_width="42dp"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="?attr/appMuted"
+            android:textSize="11sp" />
+
+        <SeekBar
+            android:id="@+id/seekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="1000"
+            android:progressBackgroundTint="?attr/appProgressBg"
+            android:progressTint="?attr/appText"
+            android:thumbTint="?attr/appText" />
+
+        <TextView
+            android:id="@+id/totalTime"
+            android:layout_width="42dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="00:00"
+            android:textColor="?attr/appMuted"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Transport controls -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/btnMode"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="播放模式"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_repeat"
+            android:tint="?attr/appMuted" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnPrev"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="上一首"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_prev"
+            android:tint="?attr/appText" />
+
+        <FrameLayout
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:layout_marginLeft="14dp"
+            android:layout_marginRight="14dp"
+            android:background="@drawable/bg_play_btn">
+
+            <ImageButton
+                android:id="@+id/btnPlay"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:contentDescription="播放/暂停"
+                android:padding="22dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/ic_play"
+                android:tint="?attr/appPlayIcon" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/btnNext"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="下一首"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_next"
+            android:tint="?attr/appText" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/playerFav"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="收藏到我喜欢"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_heart_outline"
+            android:tint="?attr/appText" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/playerLyrics"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:focusable="true"
+        android:paddingLeft="18dp"
+        android:paddingTop="8dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="8dp"
+        android:text="可选歌词"
+        android:textColor="?attr/appMuted"
+        android:textSize="13sp" />
+</com.musicplayer.SwipeLinearLayout>

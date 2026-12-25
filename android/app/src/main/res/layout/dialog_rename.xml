@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingTop="8dp"
+    android:paddingRight="22dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/dialogHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="输入新的歌曲名称（仅重命名本机文件，不改变音频内容）"
+        android:textColor="?attr/appMuted"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/inputName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_field"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        android:maxLength="100"
+        android:padding="12dp"
+        android:singleLine="true"
+        android:textColor="?attr/appText"
+        android:textColorHint="?attr/appMuted"
+        android:textSize="15sp" />
+</LinearLayout>

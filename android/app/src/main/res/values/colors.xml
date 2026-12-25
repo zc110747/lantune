@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light palette (default) -->
+    <color name="light_bg">#F4F5F7</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="light_card_alt">#FFFFFF</color>
+    <color name="light_stroke">#E2E5EA</color>
+    <color name="light_field">#F1F3F6</color>
+    <color name="light_text">#17191D</color>
+    <color name="light_text_dim">#3E434B</color>
+    <color name="light_muted">#7C838E</color>
+    <color name="light_btn_pill">#ECEFF3</color>
+    <color name="light_cover_bg">#E6E9EE</color>
+    <color name="light_cover_icon">#8E96A3</color>
+    <color name="light_empty_icon">#C7CCD5</color>
+    <color name="light_progress_bg">#DCE0E6</color>
+    <color name="light_play_icon">#FFFFFF</color>
+    <color name="light_highlight">#E6E9EF</color>
+
+    <!-- Dark palette (original) -->
+    <color name="dark_bg">#0E0F12</color>
+    <color name="dark_card">#181A1F</color>
+    <color name="dark_card_alt">#1B1E24</color>
+    <color name="dark_stroke">#262A32</color>
+    <color name="dark_field">#111318</color>
+    <color name="dark_text">#F2F3F5</color>
+    <color name="dark_text_dim">#C9CDD4</color>
+    <color name="dark_muted">#8B919C</color>
+    <color name="dark_btn_pill">#1E2229</color>
+    <color name="dark_cover_bg">#22262E</color>
+    <color name="dark_cover_icon">#D5D9E0</color>
+    <color name="dark_empty_icon">#2E343E</color>
+    <color name="dark_progress_bg">#2A2F38</color>
+    <color name="dark_play_icon">#0E0F12</color>
+    <color name="dark_highlight">#2A2F38</color>
+</resources>

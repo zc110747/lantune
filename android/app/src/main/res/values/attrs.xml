@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Theme-dependent colors: resolved from the active Theme.MusicPlayer.* theme. -->
+    <attr name="appBg" format="color" />
+    <attr name="appCard" format="color" />
+    <attr name="appCardAlt" format="color" />
+    <attr name="appStroke" format="color" />
+    <attr name="appField" format="color" />
+    <attr name="appText" format="color" />
+    <attr name="appTextDim" format="color" />
+    <attr name="appMuted" format="color" />
+    <attr name="appBtnPill" format="color" />
+    <attr name="appCoverBg" format="color" />
+    <attr name="appCoverIcon" format="color" />
+    <attr name="appEmptyIcon" format="color" />
+    <attr name="appProgressBg" format="color" />
+    <attr name="appPlayIcon" format="color" />
+</resources>

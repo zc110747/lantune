@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingTop="8dp"
+    android:paddingRight="22dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:id="@+id/dialogHint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="修改歌曲名会重命名本机文件；歌手只更新歌曲信息"
+        android:textColor="?attr/appMuted"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="歌曲名"
+        android:textColor="?attr/appMuted"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/inputName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field"
+        android:imeOptions="actionNext"
+        android:inputType="text"
+        android:maxLength="100"
+        android:padding="12dp"
+        android:singleLine="true"
+        android:textColor="?attr/appText"
+        android:textColorHint="?attr/appMuted"
+        android:textSize="15sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="歌手/作曲"
+        android:textColor="?attr/appMuted"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/inputArtist"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field"
+        android:hint="未知歌手"
+        android:imeOptions="actionDone"
+        android:inputType="text"
+        android:maxLength="60"
+        android:padding="12dp"
+        android:singleLine="true"
+        android:textColor="?attr/appText"
+        android:textColorHint="?attr/appMuted"
+        android:textSize="15sp" />
+</LinearLayout>

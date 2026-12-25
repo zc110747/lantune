@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Default (manifest) theme: light, matching the default theme setting. -->
+    <style name="Theme.MusicPlayer" parent="@style/Theme.MusicPlayer.Light" />
+
+    <style name="Theme.MusicPlayer.Light" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:colorBackground">@color/light_bg</item>
+        <item name="android:colorAccent">@color/light_text</item>
+        <item name="android:colorPrimary">@color/light_bg</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:navigationBarColor">@color/light_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_muted</item>
+        <item name="android:textColorHint">@color/light_muted</item>
+        <item name="android:colorControlNormal">@color/light_muted</item>
+        <item name="android:colorControlActivated">@color/light_text</item>
+        <item name="android:colorControlHighlight">@color/light_highlight</item>
+        <item name="android:alertDialogTheme">@style/AppDialog.Light</item>
+        <item name="appBg">@color/light_bg</item>
+        <item name="appCard">@color/light_card</item>
+        <item name="appCardAlt">@color/light_card_alt</item>
+        <item name="appStroke">@color/light_stroke</item>
+        <item name="appField">@color/light_field</item>
+        <item name="appText">@color/light_text</item>
+        <item name="appTextDim">@color/light_text_dim</item>
+        <item name="appMuted">@color/light_muted</item>
+        <item name="appBtnPill">@color/light_btn_pill</item>
+        <item name="appCoverBg">@color/light_cover_bg</item>
+        <item name="appCoverIcon">@color/light_cover_icon</item>
+        <item name="appEmptyIcon">@color/light_empty_icon</item>
+        <item name="appProgressBg">@color/light_progress_bg</item>
+        <item name="appPlayIcon">@color/light_play_icon</item>
+    </style>
+
+    <style name="Theme.MusicPlayer.Dark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:colorBackground">@color/dark_bg</item>
+        <item name="android:colorAccent">@color/dark_text</item>
+        <item name="android:colorPrimary">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_muted</item>
+        <item name="android:textColorHint">@color/dark_muted</item>
+        <item name="android:colorControlNormal">@color/dark_muted</item>
+        <item name="android:colorControlActivated">@color/dark_text</item>
+        <item name="android:colorControlHighlight">@color/dark_highlight</item>
+        <item name="android:alertDialogTheme">@style/AppDialog.Dark</item>
+        <item name="appBg">@color/dark_bg</item>
+        <item name="appCard">@color/dark_card</item>
+        <item name="appCardAlt">@color/dark_card_alt</item>
+        <item name="appStroke">@color/dark_stroke</item>
+        <item name="appField">@color/dark_field</item>
+        <item name="appText">@color/dark_text</item>
+        <item name="appTextDim">@color/dark_text_dim</item>
+        <item name="appMuted">@color/dark_muted</item>
+        <item name="appBtnPill">@color/dark_btn_pill</item>
+        <item name="appCoverBg">@color/dark_cover_bg</item>
+        <item name="appCoverIcon">@color/dark_cover_icon</item>
+        <item name="appEmptyIcon">@color/dark_empty_icon</item>
+        <item name="appProgressBg">@color/dark_progress_bg</item>
+        <item name="appPlayIcon">@color/dark_play_icon</item>
+    </style>
+
+    <style name="AppDialog.Light" parent="@android:style/Theme.Material.Light.Dialog.Alert">
+        <item name="android:colorAccent">@color/light_text</item>
+        <item name="android:textColorPrimary">@color/light_text</item>
+        <item name="android:textColorSecondary">@color/light_muted</item>
+        <item name="android:colorBackground">@color/light_card_alt</item>
+        <item name="android:colorControlNormal">@color/light_muted</item>
+        <item name="android:colorControlActivated">@color/light_text</item>
+        <item name="android:colorControlHighlight">@color/light_highlight</item>
+        <item name="appBg">@color/light_bg</item>
+        <item name="appCard">@color/light_card</item>
+        <item name="appCardAlt">@color/light_card_alt</item>
+        <item name="appStroke">@color/light_stroke</item>
+        <item name="appField">@color/light_field</item>
+        <item name="appText">@color/light_text</item>
+        <item name="appTextDim">@color/light_text_dim</item>
+        <item name="appMuted">@color/light_muted</item>
+        <item name="appBtnPill">@color/light_btn_pill</item>
+        <item name="appCoverBg">@color/light_cover_bg</item>
+        <item name="appCoverIcon">@color/light_cover_icon</item>
+        <item name="appEmptyIcon">@color/light_empty_icon</item>
+        <item name="appProgressBg">@color/light_progress_bg</item>
+        <item name="appPlayIcon">@color/light_play_icon</item>
+    </style>
+
+    <style name="AppDialog.Dark" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/dark_text</item>
+        <item name="android:textColorPrimary">@color/dark_text</item>
+        <item name="android:textColorSecondary">@color/dark_muted</item>
+        <item name="android:colorBackground">@color/dark_card_alt</item>
+        <item name="android:colorControlNormal">@color/dark_muted</item>
+        <item name="android:colorControlActivated">@color/dark_text</item>
+        <item name="android:colorControlHighlight">@color/dark_highlight</item>
+        <item name="appBg">@color/dark_bg</item>
+        <item name="appCard">@color/dark_card</item>
+        <item name="appCardAlt">@color/dark_card_alt</item>
+        <item name="appStroke">@color/dark_stroke</item>
+        <item name="appField">@color/dark_field</item>
+        <item name="appText">@color/dark_text</item>
+        <item name="appTextDim">@color/dark_text_dim</item>
+        <item name="appMuted">@color/dark_muted</item>
+        <item name="appBtnPill">@color/dark_btn_pill</item>
+        <item name="appCoverBg">@color/dark_cover_bg</item>
+        <item name="appCoverIcon">@color/dark_cover_icon</item>
+        <item name="appEmptyIcon">@color/dark_empty_icon</item>
+        <item name="appProgressBg">@color/dark_progress_bg</item>
+        <item name="appPlayIcon">@color/dark_play_icon</item>
+    </style>
+</resources>

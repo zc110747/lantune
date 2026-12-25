@@ -1,0 +1,5 @@
+# Runtime
+yt-dlp>=2026.12.12
+PySide6-Essentials>=6.12.1
+# Build only (build.bat)
+pyinstaller>=6.22.3

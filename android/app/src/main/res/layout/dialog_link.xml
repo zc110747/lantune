@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingTop="8dp"
+    android:paddingRight="22dp"
+    android:paddingBottom="4dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="粘贴 B 站视频链接（BV 号 / av 号 / b23.tv 短链 / 分享文本均可，每行一条可批量导入）"
+        android:textColor="?attr/appMuted"
+        android:textSize="12sp" />
+
+    <EditText
+        android:id="@+id/inputLink"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_field"
+        android:gravity="top"
+        android:hint="https://www.bilibili.com/video/BV…&#10;https://b23.tv/…"
+        android:inputType="textUri|textMultiLine"
+        android:maxLines="5"
+        android:minLines="2"
+        android:padding="12dp"
+        android:textColor="?attr/appText"
+        android:textColorHint="?attr/appMuted"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:id="@+id/linkFolderRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_field"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingTop="10dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:id="@+id/linkFolder"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:singleLine="true"
+            android:text="保存到：音乐根目录"
+            android:textColor="?attr/appText"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="更改"
+            android:textColor="?attr/appMuted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <CheckBox
+        android:id="@+id/checkAllPages"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="多 P 合集导入全部分 P（默认仅当前 / 第 1 P）"
+        android:textColor="?attr/appTextDim"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/linkNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:lineSpacingExtra="2dp"
+        android:text="解析链接后会先弹出确认弹窗（显示视频信息并允许修改歌曲名），确认后再下载并按设置格式保存到所选目录、抓取视频封面；中间文件无论成功失败都会自动删除；带 ?p=N 的链接只导入该 P，勾选后导入全部。"
+        android:textColor="?attr/appMuted"
+        android:textSize="11sp" />
+</LinearLayout>
