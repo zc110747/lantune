@@ -86,3 +86,12 @@ is furnished to do so, subject to the following conditions:
    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
    TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE WORK
    OR THE USE OR OTHER DEALINGS IN THE WORK.
+
+----------------------------------------------------------------------
+APPENDIX — THIRD-PARTY NOTICES (not part of the MITNC-1.0 license text)
+
+The Windows desktop runtime bundles FFmpeg 9.1 as LGPL-licensed shared
+libraries (LGPL version 2.1 or later); the Android app bundles jump3r
+(LGPL version 2.1+) for MP3 encoding. These components are governed by
+their own licenses, not by this license. See THIRD_PARTY_NOTICES.md and
+windows/runtime/ffmpeg/COPYING.LGPLv2.1.

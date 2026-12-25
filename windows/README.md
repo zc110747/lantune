@@ -55,8 +55,8 @@ D:\music\
 
 ## 自带 ffmpeg
 
-- 位置：`runtime/ffmpeg/`，含 `ffmpeg.exe`、`ffprobe.exe` 与 7 个运行库 dll（`avcodec-63`、`avfilter-12`、`avformat-63`、`avutil-61`、`swresample-7`、`swscale-10`），已带 `libmp3lame`。
-- 来源：本机 `D:\data\agent-tools\ffmpeg-master-latest-win64-gpl-shared\bin`（FFmpeg N-126335 shared 构建）。
+- 位置：`runtime/ffmpeg/`，含 `ffmpeg.exe`、`ffprobe.exe`、`COPYING.LGPLv2.1` 与 7 个运行库 dll（`avcodec-63`、`avdevice-63`、`avfilter-12`、`avformat-63`、`avutil-61`、`swresample-7`、`swscale-10`），已带 `libmp3lame`，总计约 36 MB。
+- 来源：FFmpeg **9.1** LGPL v2.1+ 自编译 shared 构建（无 `--enable-gpl` / `--enable-version3` / `--enable-nonfree`，静态链入 libmp3lame 3.100 与 zlib 1.3.1）；构建口径与合规说明见 [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)。
 - 解析顺序：`runtime/ffmpeg/ffmpeg.exe`（或打包后的 `_internal/runtime/ffmpeg/ffmpeg.exe`）→ 仅当不存在时才回退 PATH。运行时不读取系统 ffmpeg。
 - 打包后位于 `release\windows\MusicExtractor\_internal\runtime\ffmpeg\`，随 exe 一起分发整个 `MusicExtractor` 文件夹即可。
 

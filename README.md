@@ -62,7 +62,7 @@ lantune/
 | 平台 | 运行方式 |
 |---|---|
 | Android | 安装 `release/android/MusicPlayer-v1.8.3.apk`（`adb install -r release/android/MusicPlayer-v1.8.3.apk`），或安装 Releases 中的 APK |
-| Windows 桌面播放器 | 运行 `release/windows/MusicPlayer-v1.8.3.exe`（单文件，内嵌 PySide6 + ffmpeg + 应用图标，约 181 MB）；数据目录默认 `%LOCALAPPDATA%\MusicPlayerDesktop` |
+| Windows 桌面播放器 | 运行 `release/windows/MusicPlayer-v1.8.3.exe`（单文件，内嵌 PySide6 + ffmpeg + 应用图标，约 86 MB）；数据目录默认 `%LOCALAPPDATA%\MusicPlayerDesktop` |
 | Windows 音乐提取器 | 运行 `release/windows/MusicExtractor/MusicExtractor.exe`（目录式打包，内含运行时与 ffmpeg） |
 
 ### 从源码运行
@@ -117,4 +117,4 @@ cd windows/player && py -3 tools/run_sync_tests.py
 ## 许可证
 
 [LICENSE.txt](LICENSE.txt) — MIT + NO CLAUDE License (`LicenseRef-MITNC-1.0`)。
-Android 端 MP3 编码使用纯 Java 的 [jump3r](https://github.com/pschatzmann/jump3r)（LGPL v2.1+）；Windows 端随附 [FFmpeg](https://ffmpeg.org/)（GPL shared 构建）。
+Android 端 MP3 编码使用纯 Java 的 [jump3r](https://github.com/pschatzmann/jump3r)（LGPL v2.1+）；Windows 端随附 [FFmpeg](https://ffmpeg.org/) 9.1（LGPL v2.1+ 自编译共享库，无 GPL 组件）。构建口径、许可证全文与源码获取见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

@@ -9,7 +9,7 @@
 | 启动脚本 | 双击 `start.bat` | 纯 ASCII，任何退出路径都会 `PAUSE`；缺依赖会提示安装命令 |
 | 源码启动 | `py -3 main.py [--data-dir DIR] [--folder REL] [--no-restore]` | 依赖装在系统 Python 3.13 |
 | 安装依赖 | `py -3 -m pip install -r requirements.txt` | `PySide6-Essentials` + `PySide6-Addons`（QtMultimedia 在 Addons） |
-| 单文件打包 | 双击 `build_player.bat`（或见下方命令） | PyInstaller **onefile + windowed**，内嵌 PySide6 与 `runtime/ffmpeg`，产物 `release/windows/MusicPlayer.exe`（约 180 MB，单文件；忽略入库） |
+| 单文件打包 | 双击 `build_player.bat`（或见下方命令） | PyInstaller **onefile + windowed**，内嵌 PySide6 与 `runtime/ffmpeg`，产物 `release/windows/MusicPlayer.exe`（约 86 MB，单文件；忽略入库） |
 | 回归测试 | `py -3 tools/run_tests.py`（可加 `--core-only` / `--ui-only`） | 自建临时数据目录，离线运行，输出 PASS/FAIL 计数 |
 | 局域网同步测试 | `py -3 tools/run_sync_tests.py` | 临时目录 + 127.0.0.1，覆盖身份/证书、mDNS 编解码、配对、心跳/空闲、平台矩阵、HTTP、Qt 同步界面（72 checks） |
 
@@ -153,16 +153,18 @@ RESULT: 217 passed, 0 failed
 
 ## 单文件打包（release/windows/MusicPlayer-v1.8.3.exe）
 
+直接双击 `build_player.bat` 即可（命令等价于下方，图标 `resources/app_icon.png` + `app_icon.ico` 与 Android 端一致；`--icon`/`--add-data` 用 `%~dp0` 绝对路径，因为相对路径按 `--specpath` 解析）：
+
 ```bat
-:: 在 windows\player 下；图标 resources/app_icon.png + app_icon.ico 与 Android 端一致
+:: 在 windows\player 下
 py -3 -m PyInstaller --noconfirm --onefile --windowed --name MusicPlayer ^
-  --icon "resources\app_icon.ico" ^
+  --icon "%~dp0resources\app_icon.ico" ^
   --distpath "..\..\release\windows" --workpath "build" --specpath "build" ^
-  --add-data "resources;resources" ^
+  --add-data "%~dp0resources;resources" ^
   --add-data "%~dp0..\runtime\ffmpeg;runtime\ffmpeg" main.py
 ```
 
-- 产物：`release/windows/MusicPlayer-v1.8.3.exe`（单个 exe，约 181 MB，PySide6 + QtMultimedia + ffmpeg/ffprobe 及 dll + 统一应用图标全部内嵌，无外部依赖；`release/windows/` 与 `*.spec` 不入库；旧 `MusicPlayer.exe` 为 v1.8.2，可自行替换）。
+- 产物：`release/windows/MusicPlayer-v1.8.3.exe`（单个 exe，约 86 MB，PySide6 + QtMultimedia + FFmpeg 9.1 LGPL v2.1+ 共享库 + 统一应用图标全部内嵌，无外部依赖；`release/windows/` 与 `*.spec` 不入库）。FFmpeg 构建口径与许可证见 [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md)。
 - 运行时 ffmpeg 通过 `paths.ffmpeg()` 在 PyInstaller `sys._MEIPASS/runtime/ffmpeg` 查找；数据目录仍为 `%LOCALAPPDATA%\MusicPlayerDesktop`（或 `--data-dir` 覆盖），首次解压到临时目录约需数秒。
 - 打包自检：`MusicPlayer.exe --data-dir <临时目录> --self-check <输出.json>`（离屏启动主窗口 + 同步节点，校验内嵌 ffmpeg/ffprobe 与监听端口；结果 JSON 写入指定文件并退出）。本次实测：`frozen=true, ffmpeg=true, ffprobe=true, sync_started=true, sync_port=18080, window=[1160,840]`，耗时约 8.2s，`rc=0`。
 
